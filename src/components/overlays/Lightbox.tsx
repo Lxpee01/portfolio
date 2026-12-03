@@ -124,7 +124,6 @@ export function Lightbox() {
             ref={closeRef}
             type="button"
             className="lightbox__close"
-            id="lightboxClose"
             aria-label="Fechar"
             onClick={closeLightbox}
             whileTap={reduced ? undefined : { scale: 0.94 }}
@@ -137,7 +136,6 @@ export function Lightbox() {
           <MotionDiv
             ref={panelRef}
             className="lightbox__content"
-            id="lightboxContent"
             initial={
               reduced || hasOrigin
                 ? { opacity: 0 }

@@ -7,7 +7,7 @@ import { useOverlays } from "../../context/OverlaysContext";
 function CertificateDetails({ certificate }: { certificate: Certificate }) {
   return (
     <>
-      <div className="lightbox__media" id="lightboxMedia" data-lightbox-media>
+      <div className="lightbox__media" data-lightbox-media>
         <Media
           src={certificate.image}
           alt={certificate.name}
@@ -38,7 +38,7 @@ export function Certificates() {
           subtitle="Cursos, formações e certificações concluídas"
         />
 
-        <Stagger className="cert-grid" id="certificates" stagger={0.08}>
+        <Stagger className="cert-grid" stagger={0.05}>
           {portfolio.certificates.map((certificate, index) => (
             <StaggerItem
               as="button"

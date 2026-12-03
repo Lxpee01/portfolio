@@ -43,7 +43,7 @@ export function Contact() {
         />
 
         <div className="contact">
-          <Reveal className="contact__info" id="contactInfo" y={16}>
+          <Reveal className="contact__info" y={16}>
             {contact.email ? (
               <a
                 className="contact__link"
@@ -122,8 +122,8 @@ export function Contact() {
             ) : null}
           </Reveal>
 
-          <Reveal className="contact__form-wrap" delay={0.08} y={16}>
-            <form className="contact__form" id="contactForm" onSubmit={onSubmit}>
+          <Reveal className="contact__form-wrap" delay={0.06} y={16}>
+            <form className="contact__form" onSubmit={onSubmit}>
             <div className="field">
               <label htmlFor="cName">Nome</label>
               <input type="text" id="cName" name="name" required />

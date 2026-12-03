@@ -56,7 +56,7 @@ export function Projects() {
           subtitle="Clique em um card para ver os detalhes completos"
         />
 
-        <Stagger className="project-grid" id="projects" stagger={0.08}>
+        <Stagger className="project-grid" stagger={0.07}>
           {portfolio.projects.map((project, index) => (
             <StaggerItem
               as="article"

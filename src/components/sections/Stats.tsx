@@ -31,7 +31,7 @@ export function Stats() {
   return (
     <section className="stats" aria-label="Resumo do portfólio">
       <div className="container">
-        <Stagger className="stats__grid" id="stats" amount={0.4} stagger={0.07}>
+        <Stagger className="stats__grid" amount={0.4} stagger={0.05}>
           {items.map((item) => (
             <Stat key={item.label} {...item} />
           ))}

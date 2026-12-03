@@ -8,7 +8,7 @@ export function TechMarquee() {
   return (
     <div className="marquee" aria-hidden="true">
       <div className="marquee__mask">
-        <div className="marquee__track" id="marqueeTrack">
+        <div className="marquee__track">
           <div className="marquee__group">
             {skills.map((skill) => (
               <span className="marquee__item" key={skill}>

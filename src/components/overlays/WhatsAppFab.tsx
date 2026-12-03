@@ -11,7 +11,6 @@ export function WhatsAppFab() {
   return (
     <MotionA
       href={`https://wa.me/${number}`}
-      id="whatsappFab"
       className="whatsapp-fab"
       target="_blank"
       rel="noopener"

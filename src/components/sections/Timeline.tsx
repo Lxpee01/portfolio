@@ -17,7 +17,7 @@ export function Timeline() {
           subtitle="Histórico acadêmico e profissional"
         />
 
-        <Stagger className="timeline" id="timeline" stagger={0.08}>
+        <Stagger className="timeline" stagger={0.08}>
           <MotionSpan
             className="timeline__line"
             aria-hidden="true"

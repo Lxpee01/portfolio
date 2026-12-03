@@ -8,13 +8,13 @@ export function Experiences() {
       <div className="container">
         <SectionHeading eyebrow="03_experiencias" title="Experiências profissionais" />
 
-        <Stagger className="exp-grid" id="experiences" stagger={0.08}>
+        <Stagger className="exp-grid" stagger={0.06}>
           {portfolio.experiences.map((experience, index) => (
             <StaggerItem
               as="article"
               className="exp-card"
               key={`${experience.company}-${index}`}
-              y={16}
+              y={20}
             >
               <div className="exp-card__head">
                 <div>

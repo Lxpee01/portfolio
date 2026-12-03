@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { portfolio } from "../../data/portfolio";
 import { Stagger, StaggerItem } from "../motion/Stagger";
 import { SectionHeading } from "../ui/Primitives";
@@ -9,21 +8,17 @@ export function Skills() {
       <div className="container">
         <SectionHeading eyebrow="06_habilidades" title="Habilidades" />
 
-        <Stagger className="skills" id="skills" stagger={0.08}>
+        <Stagger className="skills" stagger={0.06}>
           {Object.entries(portfolio.skills).map(([category, list]) => (
-            <StaggerItem className="skill-cat" key={category} y={16}>
+            <StaggerItem className="skill-cat" key={category} y={20}>
               <p className="skill-cat__title">{category}</p>
-              <div className="skill-cat__list">
-                {list.map((skill, index) => (
-                  <span
-                    className="skill-pill"
-                    key={skill}
-                    style={{ "--i": index } as CSSProperties}
-                  >
+              <Stagger className="skill-cat__list" stagger={0.02}>
+                {list.map((skill) => (
+                  <StaggerItem as="span" className="skill-pill" key={skill} y={8}>
                     {skill}
-                  </span>
+                  </StaggerItem>
                 ))}
-              </div>
+              </Stagger>
             </StaggerItem>
           ))}
         </Stagger>
