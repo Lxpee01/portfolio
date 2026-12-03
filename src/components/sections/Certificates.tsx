@@ -7,9 +7,14 @@ import { useOverlays } from "../../context/OverlaysContext";
 function CertificateDetails({ certificate }: { certificate: Certificate }) {
   return (
     <>
-      {certificate.image ? (
-        <img src={certificate.image} alt={certificate.name} />
-      ) : null}
+      <div className="lightbox__media" id="lightboxMedia" data-lightbox-media>
+        <Media
+          src={certificate.image}
+          alt={certificate.name}
+          icon="fa-award"
+          label="adicione o certificado"
+        />
+      </div>
       <div className="lightbox__body">
         <h3>{certificate.name}</h3>
         <p className="meta">
@@ -43,10 +48,13 @@ export function Certificates() {
               aria-haspopup="dialog"
               aria-label={`Ver detalhes do certificado ${certificate.name}`}
               onClick={() =>
-                openLightbox(<CertificateDetails certificate={certificate} />)
+                openLightbox(
+                  <CertificateDetails certificate={certificate} />,
+                  `cert-media-${index}`,
+                )
               }
             >
-              <div className="cert-card__media">
+              <div className="cert-card__media" id={`cert-media-${index}`}>
                 <Media
                   src={certificate.image}
                   alt={certificate.name}

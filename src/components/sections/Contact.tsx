@@ -1,11 +1,15 @@
 import { useState, type FormEvent } from "react";
+import { p as MotionP } from "motion/react-m";
 import { portfolio } from "../../data/portfolio";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { DURATION, EASE } from "../../lib/motion";
 import { Reveal } from "../motion/Reveal";
 import { SectionHeading } from "../ui/Primitives";
 import { useOverlays } from "../../context/OverlaysContext";
 
 export function Contact() {
   const { openResume } = useOverlays();
+  const reduced = usePrefersReducedMotion();
   const contact = portfolio.contact;
   const resume = portfolio.resume;
   const [note, setNote] = useState("");
@@ -139,9 +143,17 @@ export function Contact() {
             <button type="submit" className="btn btn--primary btn--block">
               <i className="fa-regular fa-paper-plane" /> Enviar
             </button>
-            <p className="field__note" id="formNote">
+            <MotionP
+              className="field__note"
+              id="formNote"
+              aria-live="polite"
+              key={note}
+              initial={reduced ? false : { opacity: 0, y: 8 }}
+              animate={reduced ? undefined : { opacity: 1, y: 0 }}
+              transition={{ duration: DURATION.base, ease: EASE.out }}
+            >
               {note}
-            </p>
+            </MotionP>
             </form>
           </Reveal>
         </div>

@@ -1,32 +1,21 @@
-import { useEffect, useRef } from "react";
+import { useScroll, useSpring } from "motion/react";
+import { div as MotionDiv } from "motion/react-m";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 
 export function ScrollProgress() {
-  const ref = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
-  useEffect(() => {
-    let ticking = false;
-    const update = () => {
-      const el = ref.current;
-      if (!el) return;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-      el.style.transform = `scaleX(${ratio})`;
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", update);
-    update();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  return <div className="scroll-progress" ref={ref} />;
+  return (
+    <MotionDiv
+      className="scroll-progress"
+      aria-hidden="true"
+      style={{ scaleX: reduced ? scrollYProgress : smooth }}
+    />
+  );
 }

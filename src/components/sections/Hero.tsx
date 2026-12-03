@@ -1,10 +1,59 @@
 import { Fragment } from "react";
+import type { Variants } from "motion/react";
+import {
+  a as MotionA,
+  button as MotionButton,
+  div as MotionDiv,
+  p as MotionP,
+  span as MotionSpan,
+} from "motion/react-m";
 import { portfolio } from "../../data/portfolio";
 import { useOverlays } from "../../context/OverlaysContext";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { DURATION, EASE, SPRING } from "../../lib/motion";
+
+const containerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.07, delayChildren: 0.1 },
+  },
+};
+
+const itemVariants = (y: number, duration: number): Variants => ({
+  hidden: { opacity: 0, y },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration, ease: EASE.out },
+  },
+});
+
+const nameVariants: Variants = {
+  hidden: { clipPath: "inset(0 0 100% 0)" },
+  visible: {
+    clipPath: "inset(0 0 0% 0)",
+    transition: { duration: DURATION.expressive, ease: EASE.out },
+  },
+};
+
+const listVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.04 } },
+};
+
+const listItemVariants: Variants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: DURATION.fast, ease: EASE.out },
+  },
+};
 
 export function Hero() {
   const profile = portfolio.profile;
   const { openResume } = useOverlays();
+  const reduced = usePrefersReducedMotion();
 
   return (
     <section className="hero" id="home">
@@ -12,55 +61,94 @@ export function Hero() {
         <div className="grid-lines" />
       </div>
 
-      <div className="hero__content container">
-        <p className="eyebrow">
+      <MotionDiv
+        className="hero__content container"
+        initial={reduced ? { opacity: 0 } : "hidden"}
+        animate={reduced ? { opacity: 1 } : "visible"}
+        variants={reduced ? undefined : containerVariants}
+        transition={reduced ? { duration: 0.12 } : undefined}
+      >
+        <MotionP className="eyebrow" variants={itemVariants(12, DURATION.base)}>
           <span className="eyebrow__prompt">~/portfólio</span>{" "}
           <span className="eyebrow__cursor">git status</span>
-        </p>
+        </MotionP>
 
         <h1 className="hero__title">
-          <span className="hero__hello">// olá, eu sou</span>
-          <span className="hero__name">{profile.name}</span>
+          <MotionSpan
+            className="hero__hello"
+            variants={itemVariants(12, DURATION.base)}
+          >
+            // olá, eu sou
+          </MotionSpan>
+          <MotionSpan className="hero__name" variants={nameVariants}>
+            {profile.name}
+          </MotionSpan>
         </h1>
 
         {profile.role ? (
-          <p className="hero__role">
+          <MotionP className="hero__role" variants={itemVariants(16, DURATION.slow)}>
             <span>{profile.role}</span>
-          </p>
+          </MotionP>
         ) : null}
 
-        {profile.tagline ? <p className="hero__tagline">{profile.tagline}</p> : null}
+        {profile.tagline ? (
+          <MotionP
+            className="hero__tagline"
+            variants={itemVariants(12, DURATION.base)}
+          >
+            {profile.tagline}
+          </MotionP>
+        ) : null}
 
         {profile.focusAreas.length > 0 ? (
-          <div className="hero__tags">
+          <MotionDiv className="hero__tags" variants={listVariants}>
             {profile.focusAreas.map((area) => (
-              <span className="tag" key={area}>
+              <MotionSpan className="tag" key={area} variants={listItemVariants}>
                 {area}
-              </span>
+              </MotionSpan>
             ))}
-          </div>
+          </MotionDiv>
         ) : null}
 
-        <div className="hero__actions">
-          <a href="#trajetoria" className="btn btn--primary">
+        <MotionDiv className="hero__actions" variants={listVariants}>
+          <MotionA
+            href="#trajetoria"
+            className="btn btn--primary"
+            variants={listItemVariants}
+          >
             <i className="fa-solid fa-diagram-project" /> Conheça minha trajetória
-          </a>
-          <a href="#contato" className="btn btn--ghost">
+          </MotionA>
+          <MotionA
+            href="#contato"
+            className="btn btn--ghost"
+            variants={listItemVariants}
+          >
             <i className="fa-regular fa-envelope" /> Entre em contato
-          </a>
+          </MotionA>
           {portfolio.resume.file ? (
-            <button
+            <MotionButton
               type="button"
               className="btn btn--ghost btn--resume"
               onClick={openResume}
+              variants={listItemVariants}
             >
               <i className="fa-solid fa-file-pdf" /> Ver currículo
-            </button>
+            </MotionButton>
           ) : null}
-        </div>
-      </div>
+        </MotionDiv>
+      </MotionDiv>
 
-      <div className="hero__terminal" aria-hidden="true">
+      <MotionDiv
+        className="hero__terminal"
+        aria-hidden="true"
+        initial={reduced ? { opacity: 0 } : { opacity: 0, x: 24, y: 16 }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        transition={
+          reduced
+            ? { duration: 0.12 }
+            : { ...SPRING.gentle, delay: 0.35 }
+        }
+      >
         <div className="terminal-window">
           <div className="terminal-window__bar">
             <span className="dot dot--red" />
@@ -105,11 +193,21 @@ export function Hero() {
             {"}"}
           </pre>
         </div>
-      </div>
+      </MotionDiv>
 
-      <a href="#sobre" className="scroll-cue" aria-label="Rolar para próxima seção">
+      <MotionA
+        href="#sobre"
+        className="scroll-cue"
+        aria-label="Rolar para próxima seção"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{
+          duration: reduced ? 0.12 : DURATION.base,
+          delay: reduced ? 0 : 0.7,
+        }}
+      >
         <i className="fa-solid fa-chevron-down" />
-      </a>
+      </MotionA>
     </section>
   );
 }
