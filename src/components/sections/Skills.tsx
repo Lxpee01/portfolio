@@ -1,6 +1,7 @@
+import type { CSSProperties } from "react";
 import { portfolio } from "../../data/portfolio";
+import { Stagger, StaggerItem } from "../motion/Stagger";
 import { SectionHeading } from "../ui/Primitives";
-import type { StyleVars } from "../../lib/style";
 
 export function Skills() {
   return (
@@ -8,28 +9,24 @@ export function Skills() {
       <div className="container">
         <SectionHeading eyebrow="06_habilidades" title="Habilidades" />
 
-        <div className="skills" id="skills">
-          {Object.entries(portfolio.skills).map(([category, list], catIndex) => (
-            <div
-              className="skill-cat reveal"
-              key={category}
-              style={{ "--d": `${(catIndex % 4) * 90}ms` } as StyleVars}
-            >
+        <Stagger className="skills" id="skills" stagger={0.08}>
+          {Object.entries(portfolio.skills).map(([category, list]) => (
+            <StaggerItem className="skill-cat" key={category} y={16}>
               <p className="skill-cat__title">{category}</p>
               <div className="skill-cat__list">
                 {list.map((skill, index) => (
                   <span
                     className="skill-pill"
                     key={skill}
-                    style={{ "--i": index } as StyleVars}
+                    style={{ "--i": index } as CSSProperties}
                   >
                     {skill}
                   </span>
                 ))}
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

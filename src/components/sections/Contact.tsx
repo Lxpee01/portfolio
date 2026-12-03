@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { portfolio } from "../../data/portfolio";
+import { Reveal } from "../motion/Reveal";
 import { SectionHeading } from "../ui/Primitives";
 import { useOverlays } from "../../context/OverlaysContext";
-import type { StyleVars } from "../../lib/style";
 
 export function Contact() {
   const { openResume } = useOverlays();
@@ -39,7 +39,7 @@ export function Contact() {
         />
 
         <div className="contact">
-          <div className="contact__info reveal" id="contactInfo">
+          <Reveal className="contact__info" id="contactInfo" y={16}>
             {contact.email ? (
               <a
                 className="contact__link"
@@ -116,14 +116,10 @@ export function Contact() {
                 </span>
               </a>
             ) : null}
-          </div>
+          </Reveal>
 
-          <form
-            className="contact__form reveal"
-            id="contactForm"
-            style={{ "--d": "90ms" } as StyleVars}
-            onSubmit={onSubmit}
-          >
+          <Reveal className="contact__form-wrap" delay={0.08} y={16}>
+            <form className="contact__form" id="contactForm" onSubmit={onSubmit}>
             <div className="field">
               <label htmlFor="cName">Nome</label>
               <input type="text" id="cName" name="name" required />
@@ -146,7 +142,8 @@ export function Contact() {
             <p className="field__note" id="formNote">
               {note}
             </p>
-          </form>
+            </form>
+          </Reveal>
         </div>
       </div>
     </section>

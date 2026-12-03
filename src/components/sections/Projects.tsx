@@ -1,8 +1,8 @@
 import type { Project } from "../../data/types";
 import { portfolio } from "../../data/portfolio";
+import { Stagger, StaggerItem } from "../motion/Stagger";
 import { Media, SectionHeading } from "../ui/Primitives";
 import { useOverlays } from "../../context/OverlaysContext";
-import type { StyleVars } from "../../lib/style";
 
 function ProjectDetails({ project }: { project: Project }) {
   return (
@@ -56,12 +56,13 @@ export function Projects() {
           subtitle="Clique em um card para ver os detalhes completos"
         />
 
-        <div className="project-grid" id="projects">
+        <Stagger className="project-grid" id="projects" stagger={0.08}>
           {portfolio.projects.map((project, index) => (
-            <article
-              className="project-card reveal"
+            <StaggerItem
+              as="article"
+              className="project-card"
               key={`${project.name}-${index}`}
-              style={{ "--d": `${(index % 4) * 90}ms` } as StyleVars}
+              y={16}
               role="button"
               tabIndex={0}
               aria-haspopup="dialog"
@@ -120,9 +121,9 @@ export function Projects() {
                   ) : null}
                 </div>
               </div>
-            </article>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

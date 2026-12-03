@@ -1,15 +1,27 @@
-import { useMemo, type CSSProperties, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useMemo, type ReactNode } from "react";
+import { create, div } from "motion/react-m";
+import type { HTMLMotionProps } from "motion/react";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { DURATION, EASE, REVEAL } from "../../lib/motion";
 
-type Tag = "div" | "section" | "article" | "li" | "span" | "p" | "footer";
+type Tag =
+  | "div"
+  | "section"
+  | "article"
+  | "li"
+  | "span"
+  | "p"
+  | "footer"
+  | "ul"
+  | "ol"
+  | "button"
+  | "form"
+  | "h2"
+  | "h3";
 
-interface RevealProps {
-  children: ReactNode;
+interface RevealProps extends HTMLMotionProps<"div"> {
+  children?: ReactNode;
   as?: Tag;
-  className?: string;
-  style?: CSSProperties;
-  id?: string;
   y?: number;
   delay?: number;
   duration?: number;
@@ -19,22 +31,21 @@ interface RevealProps {
 export function Reveal({
   children,
   as = "div",
-  className,
-  style,
-  id,
   y = REVEAL.distance,
   delay = REVEAL.delay,
   duration = DURATION.base,
   amount = 0.15,
+  ...rest
 }: RevealProps) {
-  const reduced = useReducedMotion();
-  const MotionTag = useMemo(() => motion.create(as), [as]);
+  const reduced = usePrefersReducedMotion();
+  const MotionTag = useMemo(
+    () => create(as) as typeof div,
+    [as],
+  );
 
   return (
     <MotionTag
-      className={className}
-      style={style}
-      id={id}
+      {...rest}
       initial={reduced ? false : { opacity: 0, y }}
       whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount, margin: "-10% 0px" }}

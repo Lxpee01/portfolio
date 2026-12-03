@@ -1,8 +1,9 @@
 import { portfolio } from "../../data/portfolio";
+import { Reveal } from "../motion/Reveal";
 
 export function Footer() {
   return (
-    <footer className="footer">
+    <Reveal as="footer" className="footer" y={12}>
       <div className="container footer__inner">
         <p>
           © <span>{new Date().getFullYear()}</span> {portfolio.profile.name}
@@ -11,6 +12,6 @@ export function Footer() {
           feito com <i className="fa-solid fa-code" /> e café
         </p>
       </div>
-    </footer>
+    </Reveal>
   );
 }

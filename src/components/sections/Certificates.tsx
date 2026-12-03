@@ -1,8 +1,8 @@
 import type { Certificate } from "../../data/types";
 import { portfolio } from "../../data/portfolio";
+import { Stagger, StaggerItem } from "../motion/Stagger";
 import { Media, SectionHeading } from "../ui/Primitives";
 import { useOverlays } from "../../context/OverlaysContext";
-import type { StyleVars } from "../../lib/style";
 
 function CertificateDetails({ certificate }: { certificate: Certificate }) {
   return (
@@ -33,13 +33,13 @@ export function Certificates() {
           subtitle="Cursos, formações e certificações concluídas"
         />
 
-        <div className="cert-grid" id="certificates">
+        <Stagger className="cert-grid" id="certificates" stagger={0.08}>
           {portfolio.certificates.map((certificate, index) => (
-            <button
-              type="button"
-              className="cert-card reveal"
+            <StaggerItem
+              as="button"
+              className="cert-card"
               key={`${certificate.name}-${index}`}
-              style={{ "--d": `${(index % 4) * 90}ms` } as StyleVars}
+              y={16}
               aria-haspopup="dialog"
               aria-label={`Ver detalhes do certificado ${certificate.name}`}
               onClick={() =>
@@ -65,9 +65,9 @@ export function Certificates() {
                 <p className="cert-card__inst">{certificate.institution}</p>
                 <p className="cert-card__date">{certificate.date}</p>
               </div>
-            </button>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

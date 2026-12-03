@@ -1,6 +1,6 @@
 import { portfolio } from "../../data/portfolio";
+import { Stagger, StaggerItem } from "../motion/Stagger";
 import { Chip, SectionHeading } from "../ui/Primitives";
-import type { StyleVars } from "../../lib/style";
 
 export function Experiences() {
   return (
@@ -8,12 +8,13 @@ export function Experiences() {
       <div className="container">
         <SectionHeading eyebrow="03_experiencias" title="Experiências profissionais" />
 
-        <div className="exp-grid" id="experiences">
+        <Stagger className="exp-grid" id="experiences" stagger={0.08}>
           {portfolio.experiences.map((experience, index) => (
-            <article
-              className="exp-card reveal"
+            <StaggerItem
+              as="article"
+              className="exp-card"
               key={`${experience.company}-${index}`}
-              style={{ "--d": `${(index % 4) * 90}ms` } as StyleVars}
+              y={16}
             >
               <div className="exp-card__head">
                 <div>
@@ -48,9 +49,9 @@ export function Experiences() {
                   </div>
                 </>
               ) : null}
-            </article>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

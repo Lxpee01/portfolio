@@ -1,4 +1,4 @@
-import { useRevealOnScroll } from "./hooks/useRevealOnScroll";
+import { LazyMotion, domAnimation } from "motion/react";
 import { Topbar } from "./components/layout/Topbar";
 import { ScrollProgress } from "./components/layout/ScrollProgress";
 import { Footer } from "./components/layout/Footer";
@@ -17,10 +17,8 @@ import { Lightbox } from "./components/overlays/Lightbox";
 import { ResumeModal } from "./components/overlays/ResumeModal";
 
 export default function App() {
-  useRevealOnScroll();
-
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
       <ScrollProgress />
       <Topbar />
 
@@ -42,6 +40,7 @@ export default function App() {
       <WhatsAppFab />
       <Lightbox />
       <ResumeModal />
-    </>
+    </LazyMotion>
   );
 }
+

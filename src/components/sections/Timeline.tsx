@@ -1,6 +1,6 @@
 import { portfolio } from "../../data/portfolio";
+import { Stagger, StaggerItem } from "../motion/Stagger";
 import { Media, SectionHeading } from "../ui/Primitives";
-import type { StyleVars } from "../../lib/style";
 
 export function Timeline() {
   return (
@@ -9,16 +9,16 @@ export function Timeline() {
         <SectionHeading
           eyebrow="02_trajetoria"
           title="Minha trajetória"
-          subtitle={"\u00A0\u00A0Histórico acadêmico e profissional"}
+          subtitle="Histórico acadêmico e profissional"
         />
 
-        <div className="timeline" id="timeline">
+        <Stagger className="timeline" id="timeline" stagger={0.08}>
           <span className="timeline__line" aria-hidden="true" />
           {portfolio.timeline.map((item, index) => (
-            <div
-              className="timeline__item reveal"
+            <StaggerItem
+              className="timeline__item"
               key={`${item.place}-${index}`}
-              style={{ "--d": `${(index % 4) * 90}ms` } as StyleVars}
+              y={16}
             >
               <span className="timeline__dot" />
               <div className="timeline__card">
@@ -37,9 +37,9 @@ export function Timeline() {
                   <p className="timeline__desc">{item.description}</p>
                 </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

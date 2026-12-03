@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { StyleVars } from "../../lib/style";
+import { Reveal } from "../motion/Reveal";
 
 interface MediaProps {
   src: string | null;
@@ -34,14 +34,16 @@ interface SectionHeadingProps {
 export function SectionHeading({ eyebrow, title, subtitle }: SectionHeadingProps) {
   return (
     <>
-      <p className="section__eyebrow reveal">// {eyebrow}</p>
-      <h2 className="section__title reveal" style={{ "--d": "90ms" } as StyleVars}>
+      <Reveal as="p" className="section__eyebrow" y={12}>
+        // {eyebrow}
+      </Reveal>
+      <Reveal as="h2" className="section__title" delay={0.06} y={16}>
         {title}
-      </h2>
+      </Reveal>
       {subtitle ? (
-        <p className="section__subtitle reveal" style={{ "--d": "180ms" } as StyleVars}>
+        <Reveal as="p" className="section__subtitle" delay={0.12} y={12}>
           {subtitle}
-        </p>
+        </Reveal>
       ) : null}
     </>
   );

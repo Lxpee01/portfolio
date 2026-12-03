@@ -1,6 +1,6 @@
 import { portfolio } from "../../data/portfolio";
 import { useCountUp } from "../../hooks/useCountUp";
-import type { StyleVars } from "../../lib/style";
+import { Stagger, StaggerItem } from "../motion/Stagger";
 
 interface StatItem {
   icon: string;
@@ -8,19 +8,16 @@ interface StatItem {
   label: string;
 }
 
-function Stat({ icon, count, label, index }: StatItem & { index: number }) {
+function Stat({ icon, count, label }: StatItem) {
   const { ref, value } = useCountUp(count);
   return (
-    <div
-      className="stat reveal"
-      style={{ "--d": `${(index % 4) * 90}ms` } as StyleVars}
-    >
+    <StaggerItem as="div" className="stat">
       <i className={`fa-solid ${icon}`} />
       <span className="stat__num">
         <span ref={ref}>{value}</span>+
       </span>
       <span className="stat__label">{label}</span>
-    </div>
+    </StaggerItem>
   );
 }
 
@@ -34,11 +31,11 @@ export function Stats() {
   return (
     <section className="stats" aria-label="Resumo do portfólio">
       <div className="container">
-        <div className="stats__grid" id="stats">
-          {items.map((item, index) => (
-            <Stat key={item.label} {...item} index={index} />
+        <Stagger className="stats__grid" id="stats" amount={0.4} stagger={0.07}>
+          {items.map((item) => (
+            <Stat key={item.label} {...item} />
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );
