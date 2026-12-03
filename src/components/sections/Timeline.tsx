@@ -13,6 +13,7 @@ export function Timeline() {
         />
 
         <div className="timeline" id="timeline">
+          <span className="timeline__line" aria-hidden="true" />
           {portfolio.timeline.map((item, index) => (
             <div
               className="timeline__item reveal"

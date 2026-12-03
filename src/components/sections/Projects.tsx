@@ -64,6 +64,7 @@ export function Projects() {
               style={{ "--d": `${(index % 4) * 90}ms` } as StyleVars}
               role="button"
               tabIndex={0}
+              aria-haspopup="dialog"
               aria-label={`Ver detalhes de ${project.name}`}
               onClick={() => openLightbox(<ProjectDetails project={project} />)}
               onKeyDown={(event) => {

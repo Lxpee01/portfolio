@@ -35,10 +35,13 @@ export function Certificates() {
 
         <div className="cert-grid" id="certificates">
           {portfolio.certificates.map((certificate, index) => (
-            <article
+            <button
+              type="button"
               className="cert-card reveal"
               key={`${certificate.name}-${index}`}
               style={{ "--d": `${(index % 4) * 90}ms` } as StyleVars}
+              aria-haspopup="dialog"
+              aria-label={`Ver detalhes do certificado ${certificate.name}`}
               onClick={() =>
                 openLightbox(<CertificateDetails certificate={certificate} />)
               }
@@ -62,7 +65,7 @@ export function Certificates() {
                 <p className="cert-card__inst">{certificate.institution}</p>
                 <p className="cert-card__date">{certificate.date}</p>
               </div>
-            </article>
+            </button>
           ))}
         </div>
       </div>
