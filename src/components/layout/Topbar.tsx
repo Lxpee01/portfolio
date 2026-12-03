@@ -21,12 +21,7 @@ const NAV: NavItem[] = [
 
 const NAV_IDS = NAV.map((item) => item.id);
 
-interface TopbarProps {
-  marTheme: boolean;
-  onToggleTheme: () => void;
-}
-
-export function Topbar({ marTheme, onToggleTheme }: TopbarProps) {
+export function Topbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const active = useScrollSpy(NAV_IDS);
@@ -42,17 +37,14 @@ export function Topbar({ marTheme, onToggleTheme }: TopbarProps) {
     (portfolio.profile.name || "seu-nome").split(" ")[0].toLowerCase() + ".dev";
 
   return (
-    <header
-      className={`topbar${scrolled ? " is-scrolled" : ""}`}
-      id="topbar"
-    >
+    <header className={`topbar${scrolled ? " is-scrolled" : ""}`} id="topbar">
       <div className="topbar__inner">
-        <a href="#home" className="brand">
+        <a href="#home" className="brand" aria-label="Ir para o início">
           <span className="brand__dot" aria-hidden="true" />
           <span className="brand__name">{brand}</span>
         </a>
 
-        <nav className={`nav${open ? " is-open" : ""}`} id="nav">
+        <nav className={`nav${open ? " is-open" : ""}`} id="nav" aria-label="Navegação principal">
           {NAV.map((item) => {
             const classes = [
               "nav__link",
@@ -76,21 +68,11 @@ export function Topbar({ marTheme, onToggleTheme }: TopbarProps) {
 
         <button
           type="button"
-          className="theme-toggle"
-          aria-pressed={marTheme}
-          aria-label="Alternar tema Mar Japonês"
-          title="Alternar tema Mar Japonês"
-          onClick={onToggleTheme}
-        >
-          <i className="fa-solid fa-water" />
-        </button>
-
-        <button
-          type="button"
           className={`menu-toggle${open ? " is-open" : ""}`}
           id="menuToggle"
-          aria-label="Abrir menu"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
+          aria-controls="nav"
           onClick={() => setOpen((value) => !value)}
         >
           <span />

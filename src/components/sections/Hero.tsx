@@ -1,19 +1,15 @@
 import { Fragment } from "react";
 import { portfolio } from "../../data/portfolio";
-import { useTypewriter } from "../../hooks/useTypewriter";
 import { useOverlays } from "../../context/OverlaysContext";
-import { Particles } from "../Particles";
 
 export function Hero() {
   const profile = portfolio.profile;
   const { openResume } = useOverlays();
-  const roleText = useTypewriter([profile.role, ...profile.focusAreas]);
 
   return (
     <section className="hero" id="home">
       <div className="hero__bg" aria-hidden="true">
         <div className="grid-lines" />
-        <Particles />
       </div>
 
       <div className="hero__content container">
@@ -27,19 +23,23 @@ export function Hero() {
           <span className="hero__name">{profile.name}</span>
         </h1>
 
-        <p className="hero__role">
-          <span className="type-caret">{roleText}</span>
-        </p>
+        {profile.role ? (
+          <p className="hero__role">
+            <span>{profile.role}</span>
+          </p>
+        ) : null}
 
-        <p className="hero__tagline">{profile.tagline}</p>
+        {profile.tagline ? <p className="hero__tagline">{profile.tagline}</p> : null}
 
-        <div className="hero__tags">
-          {profile.focusAreas.map((area) => (
-            <span className="tag" key={area}>
-              {area}
-            </span>
-          ))}
-        </div>
+        {profile.focusAreas.length > 0 ? (
+          <div className="hero__tags">
+            {profile.focusAreas.map((area) => (
+              <span className="tag" key={area}>
+                {area}
+              </span>
+            ))}
+          </div>
+        ) : null}
 
         <div className="hero__actions">
           <a href="#trajetoria" className="btn btn--primary">
@@ -66,7 +66,7 @@ export function Hero() {
             <span className="dot dot--red" />
             <span className="dot dot--yellow" />
             <span className="dot dot--green" />
-            <span className="terminal-window__title" />
+            <span className="terminal-window__title">felipe.json</span>
           </div>
           <pre className="terminal-window__body">
             {"{\n"}

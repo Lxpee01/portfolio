@@ -2,13 +2,9 @@ import { portfolio } from "../../data/portfolio";
 import { Media, SectionHeading } from "../ui/Primitives";
 import type { StyleVars } from "../../lib/style";
 
-export function Timeline({ showKanji }: { showKanji: boolean }) {
+export function Timeline() {
   return (
-    <section
-      className="section section--alt"
-      id="trajetoria"
-      data-kanji={showKanji ? "波" : undefined}
-    >
+    <section className="section section--alt" id="trajetoria">
       <div className="container">
         <SectionHeading
           eyebrow="02_trajetoria"
